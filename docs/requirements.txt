@@ -4,6 +4,9 @@
 mkdocs>=1.6,<2
 mkdocs-material>=9.5,<10
 mkdocstrings[python]>=0.27,<0.31
+# Starting with 12.2, Highlight requires a Markdown instance that mkdocstrings
+# 0.30 does not pass when it renders the API reference.
+pymdown-extensions<12.2
 # Signature formatting: without one of Black or Ruff, mkdocstrings leaves long
 # signatures on one line. Ruff is already a dev dependency.
 ruff>=0.16,<0.17
