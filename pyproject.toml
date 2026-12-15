@@ -68,6 +68,9 @@ Issues = "https://github.com/genomic-benchmarks/genomic-benchmarks-qc/issues"
 [project.scripts]
 gb-qc = "genomic_benchmarks_qc.cli:main"
 
+[project.gui-scripts]
+gb-qc-gui = "genomic_benchmarks_qc.gui:main"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 
