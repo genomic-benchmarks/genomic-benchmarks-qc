@@ -20,7 +20,7 @@ You should see the two commands, `evaluate-classes` and `evaluate-splits`.
 
 ## Desktop interface
 
-On a computer with a graphical desktop, run this from the same Python environment:
+To open the desktop window, run this in the environment where you installed `gb-qc`.
 
 ```bash
 gb-qc-gui
@@ -31,6 +31,26 @@ The window accepts the same CSV, TSV and FASTA files as the CLI, including
 gzip files. For tables, the column menus read the first file's header. You can
 also type names. Separate multiple sequence columns or class labels with commas
 and put double quotes around a name that contains a comma.
+
+??? example "Where do the two enhancers CSV files go?"
+
+    Both analyses use the same [enhancers example](examples/enhancers.md).
+    Select a tab to see how to load the files.
+
+    === "Compare classes"
+
+        Add both files under **Dataset files**. The tool pools the rows and
+        compares the two groups defined by the `label` column.
+
+        ![Both enhancers CSV files in the dataset list, with sequence and label selected as the columns](assets/desktop-classes.webp){ .screenshot }
+
+    === "Train/test leakage"
+
+        Add `enhancers_train.csv` under **Training files** and `enhancers_test.csv`
+        under **Test files**. MMseqs2 searches each test sequence against the
+        training set.
+
+        ![The training and test CSV files in separate lists with the default 90 percent similarity threshold](assets/desktop-splits.webp){ .screenshot }
 
 Choose an output folder (the default is `~/gb-qc-results`) and click **Run analysis**.
 The window runs the installed CLI locally and displays its log. A single HTML
