@@ -333,16 +333,31 @@ def _read_log(process, events):
     events.put(process.wait())
 
 
+def _window_icon(root, logo):
+    """Center the DNA-shaped G from the report logo on a transparent square."""
+    if (logo.width(), logo.height()) != (500, 176):
+        return logo  # A replacement wordmark may have a different layout.
+    icon = tk.PhotoImage(master=root, width=128, height=128)
+    # The red dot extends above the 'e', and the 'b' starts below the helix.
+    # Copy in three strips so neither letter leaks into the icon.
+    for x, y, right, bottom in ((0, 0, 123, 72), (0, 72, 118, 110), (18, 110, 118, 120)):
+        root.tk.call(icon, 'copy', logo, '-from', x, y, right, bottom, '-to', x + 3, y + 5)
+    return icon
+
+
 class _App:
     def __init__(self, root):
         self.root = root
         self.process = None
         root.title('Genomic Benchmarks QC')
+        logo = tk.PhotoImage(master=root, data=LOGO_BASE64.split(',')[1])
+        self.icon = _window_icon(root, logo)
+        root.iconphoto(True, self.icon)
         root.protocol('WM_DELETE_WINDOW', self._close)
         _style()
         header = ttk.Frame(root, padding=(20, 8))
         header.pack(fill='x')
-        self.logo = tk.PhotoImage(data=LOGO_BASE64.split(',')[1]).subsample(3)
+        self.logo = logo.subsample(3)
         ttk.Label(header, image=self.logo).pack(side='left')
         ttk.Label(header, text=f'v{__version__}', style='Hint.TLabel').pack(side='left', padx=12)
         self.mode = tk.StringVar(value=_CLASSES)
@@ -532,8 +547,13 @@ def main():
     """Launch the optional desktop interface without changing the gb-qc CLI."""
     if tk is None:
         sys.exit('This Python needs Tkinter to run gb-qc-gui. On Debian/Ubuntu install python3-tk.')
+    if sys.platform == 'win32':
+        # Give the desktop app its own Windows taskbar group.
+        from ctypes import windll
+
+        windll.shell32.SetCurrentProcessExplicitAppUserModelID('GenomicBenchmarks.QC')
     try:
-        root = tk.Tk()
+        root = tk.Tk(className='Gb-qc-gui')
     except tk.TclError as exc:
         sys.exit(f'gb-qc-gui needs a graphical desktop. {exc}')
     _App(root)

@@ -2,6 +2,7 @@
 
 import gzip
 import time
+from unittest.mock import Mock
 
 import pytest
 from typer.main import get_command
@@ -101,9 +102,18 @@ def desktop():
         pytest.skip(f'No desktop available: {exc}')
     try:
         root.withdraw()
+        root.iconphoto = Mock(wraps=root.iconphoto)
         yield gui._App(root)
     finally:
         root.destroy()
+
+
+def test_window_icon_is_the_default_for_new_windows(desktop):
+    icon = desktop.icon
+    desktop.root.iconphoto.assert_called_once_with(True, icon)
+    assert icon.width() == icon.height()
+    assert icon.transparency_get(0, 0)
+    assert any(not icon.transparency_get(x, icon.height() // 2) for x in range(icon.width()))
 
 
 def test_form_controls_and_fasta(desktop):
