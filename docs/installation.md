@@ -18,6 +18,51 @@ gb-qc --help
 
 You should see the two commands, `evaluate-classes` and `evaluate-splits`.
 
+## Desktop interface
+
+To open the desktop window, run this in the environment where you installed `gb-qc`.
+
+```bash
+gb-qc-gui
+```
+
+Choose **Compare classes** or **Train/test leakage**, then **Add files**.
+The window accepts the same CSV, TSV and FASTA files as the CLI, including
+gzip files. For tables, the column menus read the first file's header. You can
+also type names. Separate multiple sequence columns or class labels with commas
+and put double quotes around a name that contains a comma.
+
+??? example "Where do the two enhancers CSV files go?"
+
+    Both analyses use the same [enhancers example](examples/enhancers.md).
+    Select a tab to see how to load the files.
+
+    === "Compare classes"
+
+        Add both files under **Dataset files**. The tool pools the rows and
+        compares the two groups defined by the `label` column.
+
+        ![Both enhancers CSV files in the dataset list, with sequence and label selected as the columns](assets/desktop-classes.webp){ .screenshot }
+
+    === "Train/test leakage"
+
+        Add `enhancers_train.csv` under **Training files** and `enhancers_test.csv`
+        under **Test files**. MMseqs2 searches each test sequence against the
+        training set.
+
+        ![The training and test CSV files in separate lists with the default 90 percent similarity threshold](assets/desktop-splits.webp){ .screenshot }
+
+Choose an output folder (the default is `~/gb-qc-results`) and click **Run analysis**.
+The window runs the installed CLI locally and displays its log. A single HTML
+report opens in your default browser. If the run produces several, choose one
+and click **Open report**. **Open folder** also gives you the CSV and JSON files
+you selected. Cancelling a run can leave partial files in that folder.
+
+The window uses Python's Tkinter. Run `python -m tkinter` to check that it
+opens a test window. Some Linux distributions package it separately, for
+example as `python3-tk` on Debian and Ubuntu. The CLI works without Tkinter.
+Train/test leakage needs MMseqs2 in either interface.
+
 ## MMseqs2, for the leakage check
 
 `evaluate-splits` measures how much of your test set already appears in your

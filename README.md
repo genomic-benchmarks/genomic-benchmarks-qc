@@ -51,6 +51,11 @@ Conda/bioconda builds are worth avoiding here: above one thread they intermitten
 
 ## Quick Start
 
+Prefer a desktop window? Run `gb-qc-gui` to choose local files, set the same
+options and run either analysis. A single HTML report opens in your browser.
+If there are several, choose one from the list. The window uses Python's
+[Tkinter](https://genomic-benchmarks.github.io/genomic-benchmarks-qc/installation/#desktop-interface).
+
 Point the tool at your dataset and give it somewhere to write. To run the commands below exactly as they stand — and compare what you get against the reports they link to — fetch the two enhancers example files first:
 
 ```bash
